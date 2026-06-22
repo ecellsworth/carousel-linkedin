@@ -1,0 +1,34 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- OS / editor cruft ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---- Default generated output (top level) ----
+# Generators write next to your .md / --out prefix; don't commit those builds.
+/carousel.html
+/carousel.pdf
+/carousel-*.png
+/*-carousel.pdf
+/out/
+
+# ---- Scratch / intermediate render files ----
+# (temp frames from pdftoppm and earlier preview runs)
+tmp-*.png
+cover-*.png
+chk-*.png
+*-01.png
+mock*.png
+mock.pdf
+d-[0-9]*.png
+ex-*.png
+slide-*.png
+
+# Keep the curated examples/ folder (PDFs, contact sheets, assets) committed.
+# Keep source: *.py, *.css, *.md, examples/guide/logo.png

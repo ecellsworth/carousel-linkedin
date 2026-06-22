@@ -1,0 +1,139 @@
+/* ==========================================================================
+   carousel.css  —  styles for generate_carousel.py
+   --------------------------------------------------------------------------
+   HOW IT WORKS
+   • Each slide is a <section class="slide ...">. Its size is set below.
+   • Colors come from CSS variables. A theme class on <body> (theme-midnight,
+     theme-light, …) just changes those variables — so add a theme by copying
+     one block and changing the colors.
+   • Apply EXTRA classes per slide with  <!-- class: cover center -->  at the
+     top of a slide, or per element with Markdown attr_list:  # Title {.big}
+   • This renders in a real browser, so any CSS works (flexbox, grid,
+     gradients, shadows, @import web fonts, etc.).
+   ========================================================================== */
+
+/* ---- OPTIONAL: load a web font (uncomment to use, then set --font below) --
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap');
+*/
+
+/* =========================== SIZE & GLOBALS ============================== */
+:root{
+  --w: 1080px;          /* slide width  — change both for a different ratio  */
+  --h: 1080px;          /* slide height — e.g. 1080 x 1350 for 4:5 portrait  */
+  --pad: 84px;          /* inner padding of each slide                        */
+  --font: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 16px;       /* corner radius of cards/code blocks                 */
+}
+
+/* =============================== THEMES =================================
+   Each theme sets: --bg, --card, --text, --muted, --accent, --code         */
+.theme-midnight{ --bg:#0D1117; --card:#161B22; --text:#E6EDF3; --muted:#8B949E; --accent:#2DD4BF; --code:#7EE787; }
+.theme-ocean   { --bg:#0B1220; --card:#13203A; --text:#E8EEF7; --muted:#8DA0BC; --accent:#58A6FF; --code:#7EE787; }
+.theme-grape   { --bg:#140F1F; --card:#211833; --text:#EEE8F5; --muted:#9C8FB3; --accent:#B388FF; --code:#7EE787; }
+.theme-sunset  { --bg:#1A1110; --card:#2A1C18; --text:#F6ECE6; --muted:#B89C90; --accent:#FF8A5B; --code:#FFD479; }
+.theme-forest  { --bg:#0C1512; --card:#142420; --text:#E6F1EC; --muted:#8AA89C; --accent:#3DD68C; --code:#9EE6C2; }
+.theme-light   { --bg:#FFFFFF; --card:#F1F4F8; --text:#10151C; --muted:#5A6677; --accent:#0E9F8E; --code:#1A7F37; }
+.theme-mono    { --bg:#0A0A0A; --card:#171717; --text:#FAFAFA; --muted:#9A9A9A; --accent:#FFFFFF; --code:#C9D1D9; }
+/* Add your own:  .theme-brand { --bg:#101820; --accent:#FFB400; ... }       */
+
+/* ============================== THE SLIDE =============================== */
+body{ margin:0; }
+.slide{
+  position: relative;
+  box-sizing: border-box;
+  width: var(--w);
+  height: var(--h);
+  padding: var(--pad);
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;   /* override with .center to vertically center */
+  overflow: hidden;
+}
+.content{ flex: 1; }
+
+/* a small accent bar in the top-left of every slide */
+.slide::before{
+  content:"";
+  position:absolute; top:46px; left:var(--pad);
+  width:70px; height:8px; background:var(--accent); border-radius:4px;
+}
+
+/* ============================ TEXT ELEMENTS ============================= */
+.kicker{                       /* the "kicker:" line */
+  color: var(--accent);
+  font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  font-size: 26px; margin: 70px 0 8px;
+}
+.slide h1{ color: var(--text); font-size: 76px; line-height: 1.05; font-weight: 800; margin: 0 0 24px; }
+.slide h2{ color: var(--text); font-size: 52px; line-height: 1.1;  font-weight: 800; margin: 0 0 18px; }
+.slide p{ font-size: 33px; line-height: 1.45; margin: 0 0 20px; }
+.slide strong{ color: var(--text); }
+.slide a{ color: var(--accent); text-decoration: none; }
+
+/* lists */
+.slide ul, .slide ol{ margin: 0 0 20px; padding: 0; list-style: none; }
+.slide li{ font-size: 31px; line-height: 1.4; margin: 0 0 16px; padding-left: 40px; position: relative; }
+.slide ul li::before{ content:"›"; position:absolute; left:0; color:var(--accent); font-weight:800; }
+.slide ol{ counter-reset: n; }
+.slide ol li{ counter-increment: n; }
+.slide ol li::before{ content: counter(n); position:absolute; left:0; color:var(--accent); font-weight:800; }
+
+/* code blocks */
+.slide pre{
+  background: var(--card); border-left: 6px solid var(--accent);
+  border-radius: var(--radius); padding: 26px 30px; margin: 0 0 22px; overflow: hidden;
+}
+.slide pre code{ color: var(--code); font-family: var(--mono); font-size: 26px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+.slide p code, .slide li code{ background: var(--card); color: var(--code); font-family: var(--mono); font-size: .9em; padding: 2px 8px; border-radius: 6px; }
+
+/* tables */
+.slide table{ width:100%; border-collapse: collapse; font-size: 28px; margin: 0 0 22px; }
+.slide th, .slide td{ text-align:left; padding: 12px 16px; border-bottom: 1px solid var(--card); }
+.slide th{ color: var(--text); }
+
+/* images */
+.slide img{ max-width: 100%; height: auto; border-radius: var(--radius); display:block; margin: 8px 0 22px; }
+
+/* footer + page number */
+.footer{ position:absolute; left:var(--pad); bottom:44px; color:var(--muted); font-size:22px; }
+.pagenum{ position:absolute; right:var(--pad); bottom:44px; color:var(--muted); font-family:var(--mono); font-size:22px; }
+
+/* ===================== UTILITY / LAYOUT CLASSES =========================
+   Use these per slide:  <!-- class: cover center -->                       */
+
+.center{ justify-content: center; }          /* vertically center content   */
+.middle .content{ display:flex; flex-direction:column; justify-content:center; }
+.text-center{ text-align: center; }
+.text-center .slide::before, .text-center.slide::before{ left: 50%; transform: translateX(-50%); }
+
+/* COVER slide: oversized title, big accent */
+.cover h1{ font-size: 104px; }
+.cover .kicker{ font-size: 28px; }
+.cover{ justify-content: center; }
+
+/* SECTION divider: huge centered title */
+.section{ justify-content: center; }
+.section h1{ font-size: 116px; text-align: left; }
+
+/* QUOTE slide */
+.quote p{ font-size: 46px; line-height: 1.3; color: var(--text); font-weight: 600; }
+
+/* tighten spacing when needed */
+.tight p, .tight li{ margin-bottom: 10px; }
+.lead p{ font-size: 40px; color: var(--text); }   /* a larger intro paragraph */
+.muted-title h1{ color: var(--muted); }
+
+/* a simple two-column layout: wrap content in a div with class "cols" via raw HTML */
+.cols{ display:flex; gap:40px; }
+.cols > *{ flex:1; }
+
+/* a "pill"/badge you can drop in with raw HTML: <span class="pill">NEW</span> */
+.pill{ display:inline-block; background:var(--accent); color:var(--bg); font-weight:800;
+       font-size:22px; padding:6px 16px; border-radius:999px; letter-spacing:.04em; }
+
+/* gradient accent background for a standout slide */
+.gradient{ background: linear-gradient(135deg, var(--bg) 0%, var(--card) 100%); }
